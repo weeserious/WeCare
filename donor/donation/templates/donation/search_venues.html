@@ -1,0 +1,19 @@
+{% extends 'donation/base.html' %}
+
+{% block content %}
+
+<br/>
+<center>
+{% if searched %}    
+<h1>You searched for {{ searched }}</h1>
+{% for venue in venues%}
+    {{ venue.name}}<br/>
+    {{ venue.address}}<br/>
+    {{ venue.phone}}<br/>
+    {{ venue.email}}<br/>
+{% endfor%}
+{% else%}
+<h1> You did not search for a venue</h1>
+{% endif %}
+</center>
+{% endblock %}

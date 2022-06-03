@@ -1,0 +1,20 @@
+{% extends 'donation/base.html' %}
+
+{% block content %}
+
+<br/>
+<br/>
+<center>
+{% if form.errors %}
+<p>There is an error with your appliation</p>
+{% endif %}    
+<h1>Sign up</h1>
+<br/>
+<br/>
+<form action="{% url 'register'%}" method=POST>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="Submit" class="btn btn-secondary">
+</form>    
+</center>
+{% endblock %}

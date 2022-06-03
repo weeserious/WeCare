@@ -1,0 +1,30 @@
+{% extends 'donation/base.html' %}
+
+{% block content %}
+
+<br/>
+
+<div class="card">
+    <div class="card-header">
+      Available
+    </div>
+    <div class="card-body">
+      <h5 class="card-title"><center>{{ venue }}</center></h5>
+      <p class="card-text">
+        <ul>
+            <center>
+                <h1> {{ venue }}</h1>
+                <br/><br/>
+                {{ venue.address }}<br/>
+                {{ venue.phone }}<br/>
+                {{ venue.email }}<br/>
+            
+            
+            </center>
+        </ul>    
+      </p>
+
+    </div><br/><br/><br/>
+</div>
+
+{% endblock %}
