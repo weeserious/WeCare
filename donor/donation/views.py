@@ -22,7 +22,11 @@ from django.http import HttpResponse
     #    lines.append(f'{ venue }\n')
     #response.writelines(lines)
    # return response    
-         
+
+def my_donations(request):
+    if request.user.is_authenticated:
+        donations=Donation.objects.filter(donors=request.user.id)
+        return render(request,"donation/my_donations.html",{'donations':donations})         
 def delete_venue(request, venue_id):
      venue = Venue.objects.get(pk=venue_id)
      venue.delete()
