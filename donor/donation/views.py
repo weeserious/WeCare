@@ -25,8 +25,11 @@ from django.http import HttpResponse
 
 def my_donations(request):
     if request.user.is_authenticated:
-        donations=Donation.objects.filter(donors=request.user.id)
-        return render(request,"donation/my_donations.html",{'donations':donations})         
+        me=request.user.id
+        donations=Donation.objects.filter(donors= me)
+        return render(request,"donation/my_donations.html",{'donations':donations}) 
+    else:
+        return render(request,"authenticate/login.html",{})            
 def delete_venue(request, venue_id):
      venue = Venue.objects.get(pk=venue_id)
      venue.delete()

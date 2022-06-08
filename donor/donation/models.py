@@ -11,8 +11,8 @@ class Venue(models.Model):
         return self.name
 
 class DonationUser(models.Model):
-    first_name= models.CharField(max_length=100)
-    last_name= models.CharField(max_length=100) 
+    first_name= models.CharField(max_length=20)
+    last_name= models.CharField(max_length=20) 
     email_address= models.EmailField('Email Address')
 
     def __str__(self):

@@ -1,16 +1,11 @@
 {% extends 'donation/base.html' %}
 
 {% block content %}
-<h1>Hello {{ name }} donations for {{ month }} {{ year }} </h1>
 
-<br>
-{{donation_list}}
-{{ me }}
-<br/>
 <br/>
 {% for donation in donations %}
 
-{{ donation }}
+{{ donation }}<br/>
 
 {% endfor %}
 
