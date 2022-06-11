@@ -22,11 +22,11 @@ from django.http import HttpResponse
     #    lines.append(f'{ venue }\n')
     #response.writelines(lines)
    # return response    
-
+        
 def my_donations(request):
     if request.user.is_authenticated:
-        me=request.user.id
-        donations=Donation.objects.filter(donors= me)
+        me=request.user
+        donations=Donation.objects.filter(name=me)
         return render(request,"donation/my_donations.html",{'donations':donations}) 
     else:
         return render(request,"authenticate/login.html",{})            
@@ -53,9 +53,12 @@ def add_donation(request):
     submitted = False
     if request.method== "POST":
         form=DonationForm(request.POST)
+       
         if form.is_valid():
-           form.save()
-           return  HttpResponseRedirect('/add_donation?submitted=True')
+            mymodel = form.save(commit=False)
+            mymodel.name = request.user
+            mymodel.save()
+            return  HttpResponseRedirect('/add_donation?submitted=True')
     else:
         form=DonationForm
         if 'submitted' in request.GET:

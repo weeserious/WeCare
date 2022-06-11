@@ -6,16 +6,20 @@ from .models import Venue, Donation
 class DonationForm(ModelForm):
     class Meta:
         model= Donation
-        fields= ('name','donation_date','venue','description')
+        fields= ('donation_date','venue','description')
+        exclude = ('name', )
         labels={
-            'name':'',
+            
+            # 'name':'',
             'donation_date':'',
             'venue':'Venue/Centre',
             #'manager':'Organizer',
-            'description':'Please pledge the nature of your donation'
+            'description':'Please pledge the nature of your donation',
+            
         }
         widgets={
-            'name': forms.TextInput(attrs={'class':'form-control','placeholder':'Name' }),
+            
+            # 'name': forms.TextInput(attrs={'class':'form-control','placeholder':'Name' }),
             'donation_date':forms.TextInput(attrs={'class':'form-control','placeholder':'Donation Date'}),
             'venue':forms.Select(attrs={'class':'form-select','placeholder':'venue'}),
             #'manager':forms.Select(attrs={'class':'form-control','placeholder':'Manager/Organizer'}),

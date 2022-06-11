@@ -16,7 +16,7 @@ class VenueAdmin(admin.ModelAdmin):
 
 @admin.register(Donation)
 class DonationAdmin(admin.ModelAdmin):
-     fields=(('name','venue'),'donation_date','description')
+     fields=('username',('name','venue'),'donation_date','description','donors')
      list_display=('name','donation_date','venue',)
      list_filter=('donation_date','venue')
      ordering= ('donation_date',)   

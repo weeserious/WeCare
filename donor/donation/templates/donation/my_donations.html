@@ -2,10 +2,33 @@
 
 {% block content %}
 
+<h3>My Donations</h3>
 <br/>
+
 {% for donation in donations %}
 
-{{ donation }}<br/>
+<div class="card">
+    <div class="card-header">
+      My Donations
+    </div>
+    <div class="card-body">
+      <!--<h5 class="card-title"><center>{{ donation }}</center></h5> -->
+       <p class="card-text">
+        <ul>
+            <li><strong>Date:</strong> {{donation.donation_date}}</li>
+            <li><strong>Venue:</strong> {{donation.venue}}</li>
+            <li><strong>Donation event description:</strong> {{donation.description}}</li>
+           
+            </li>
+        </ul>    
+      </p>
+      <a href="{% url 'update-donation' donation.id %}" class="btn btn-primary">Change donation</a>
+      <a href="{% url 'add-donation' %}" class="btn btn-primary">Add donation</a>
+      <a href="{% url 'delete-donation' donation.id %}" class="btn btn-primary">Delete donation</a>
+    </div><br/><br/><br/>
+
+</div>
+
 
 {% endfor %}
 
