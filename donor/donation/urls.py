@@ -16,6 +16,7 @@ urlpatterns = [
     path('add_donation',views.add_donation,name='add-donation'),
     path('delete_donation/<donation_id>',views.delete_donation, name='delete-donation'),
     path('delete_venue/<venue_id>',views.delete_venue, name='delete-venue'),
+   
    # path('venue_text', views.venue_text,name='venue-text'),
     path('my_donations',views.my_donations, name='my-donations'),
 ]

@@ -6,6 +6,7 @@ from .models import Donation
 # Register your models here.
 #admin.site.register(Venue)
 admin.site.register(DonationUser)
+
 #admin.site.register(Donation)
 
 @admin.register(Venue)

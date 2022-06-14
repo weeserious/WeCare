@@ -3,6 +3,7 @@ from django.forms import ModelForm
 from .models import Venue, Donation
 
 #create a venue form
+
 class DonationForm(ModelForm):
     class Meta:
         model= Donation
@@ -43,3 +44,19 @@ class VenueForm(ModelForm):
             'phone':forms.TextInput(attrs={'class':'form-control','placeholder':'Phone Number/Contact Details'}),
             'email_address':forms.EmailInput(attrs={'class':'form-control','placeholder':'Email Address'})
         }
+
+#pagination
+#from django.core.paginator import Paginator
+
+# Create your views here
+#def venue_text(request):
+ #   response=HttpResponse(content_type='text/plain')
+  #  response['Content-Disposition'] = 'attachment; filename= venues.text'
+   # venues= Venue.objects.all()
+
+    #lines=[]
+    #for venue in venues:
+    #    lines.append(f'{ venue }\n')
+    #response.writelines(lines)
+   # return response    
+      

@@ -7,22 +7,7 @@ from .models import Donation,Venue
 from .forms import VenueForm, DonationForm
 from django.http import HttpResponse
 
-
-#pagination
-#from django.core.paginator import Paginator
-
-# Create your views here
-#def venue_text(request):
- #   response=HttpResponse(content_type='text/plain')
-  #  response['Content-Disposition'] = 'attachment; filename= venues.text'
-   # venues= Venue.objects.all()
-
-    #lines=[]
-    #for venue in venues:
-    #    lines.append(f'{ venue }\n')
-    #response.writelines(lines)
-   # return response    
-        
+ 
 def my_donations(request):
     if request.user.is_authenticated:
         me=request.user
