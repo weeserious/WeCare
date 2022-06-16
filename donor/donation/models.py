@@ -2,6 +2,7 @@ from django.db import models
 from django.contrib.auth.models import User
 # Create your models here.
 class Venue(models.Model):
+    venue= models.ForeignKey(User,blank=True,null=True, on_delete=models.CASCADE)
     name= models.CharField('Venue',max_length=100)
     address= models.CharField(max_length=120)
     phone= models.CharField('Phone Number',max_length=120,blank=True)
@@ -11,12 +12,19 @@ class Venue(models.Model):
         return self.name
 
 class DonationUser(models.Model):
-    first_name= models.CharField(max_length=20)
-    last_name= models.CharField(max_length=20) 
-    email_address= models.EmailField('Email Address')
+    # email=models.EmailField(max_length=20
+    user= models.OneToOneField(User,on_delete=models.CASCADE, null=True)
 
     def __str__(self):
-        return self.first_name + '  ' + self.last_name
+        return self.user.first_name
+
+class Receiver(models.Model):
+    # email=models.EmailField(max_length=20
+    user= models.OneToOneField(User,on_delete=models.CASCADE, null=True)
+    venue = models.OneToOneField(Venue,null=True,on_delete=models.CASCADE)
+
+    def __str__(self):
+        return self.user.first_name
 
 class Donation(models.Model):
    # username= models.ForeignKey(User,blank=True,null=True,on_delete=models.SET_NULL)
@@ -31,4 +39,6 @@ class Donation(models.Model):
 
     def __str__(self):
         return self.name
+
+
 

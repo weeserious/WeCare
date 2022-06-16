@@ -3,9 +3,10 @@ from . import views
 
 urlpatterns = [
 
-    path('login_user',views.login_user, name="login"),
+    path('login_donor',views.login_donor, name="login"),
     path('logout_user',views.logout_user,name="logout"),
-    path('register_user',views.register_user,name="register"),
+    path('register_donor',views.register_donor,name="register"),
+    path('login_receiver', views.login_receiver, name='login-receiver'),
     
 
 ]

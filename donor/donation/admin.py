@@ -1,11 +1,12 @@
 from django.contrib import admin
 from .models import Venue
-from .models import DonationUser
+from .models import DonationUser, Receiver
 from .models import Donation
 
 # Register your models here.
 #admin.site.register(Venue)
 admin.site.register(DonationUser)
+admin.site.register(Receiver)
 
 #admin.site.register(Donation)
 

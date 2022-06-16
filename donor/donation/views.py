@@ -3,11 +3,25 @@ import calendar
 from calendar import HTMLCalendar
 from datetime import datetime
 from django.http import HttpResponseRedirect
-from .models import Donation,Venue
+from .models import Donation,Venue,Receiver
 from .forms import VenueForm, DonationForm
 from django.http import HttpResponse
+from django.contrib.auth.models import User
 
+
+def home2(request):
+    return render(request,"donation/home2.html",{})
  
+def receiver_donations(request):
+    if request.user.is_authenticated:
+        #me=request.user
+        first_name= request.user.first_name
+        attempting_user = Venue.objects.filter(name= first_name).first()
+        donations=Donation.objects.filter(venue=attempting_user).all()
+        return render(request,"donation/receiver__donations.html",{'donations':donations}) 
+    else:
+        return render(request,"authenticate/login.html",{})    
+
 def my_donations(request):
     if request.user.is_authenticated:
         me=request.user
@@ -97,16 +111,7 @@ def home(request,year = datetime.now().year,month = datetime.now().strftime('%B'
     now= datetime.now()
     current_year= now.year
     time= now.strftime('%I:%M %p')
-    return render(request,'donation/home.html',{
-        "name":name,
-        "year":year,
-        "month":month,
-        "month_number":month_number,
-        "cal":cal,
-        "current_year": current_year,
-        "time":time,
-
-    })
+    return render(request,'donation/home.html',{})
 
 def add_venue(request):
     submitted = False

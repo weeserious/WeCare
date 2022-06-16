@@ -1,0 +1,28 @@
+{% extends 'donation/base2.html' %}
+
+{% block content %}
+<p> Receiver donations</p>
+
+{% for donation in donations %}
+
+<div class="card">
+    <div class="card-header">
+      My 
+    </div>
+    <div class="card-body">
+      <!--<h5 class="card-title"><center>{{ donation }}</center></h5> -->
+       <p class="card-text">
+        <ul>
+            <li><strong>Date:</strong> {{donation.donation_date}}</li>
+            <li><strong>Venue:</strong> {{donation.venue}}</li>
+            <li><strong>Donation description:</strong> {{donation.description}}</li>
+           
+            </li>
+        </ul>    
+      </p>
+     
+    </div><br/><br/><br/>
+
+</div>
+{% endfor%}
+{% endblock %}
