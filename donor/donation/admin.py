@@ -1,12 +1,13 @@
 from django.contrib import admin
 from .models import Venue
-from .models import DonationUser, Receiver
+from .models import DonationUser, Receiver, Request
 from .models import Donation
 
 # Register your models here.
 #admin.site.register(Venue)
 admin.site.register(DonationUser)
 admin.site.register(Receiver)
+admin.site.register(Request)
 
 #admin.site.register(Donation)
 
@@ -18,7 +19,7 @@ class VenueAdmin(admin.ModelAdmin):
 
 @admin.register(Donation)
 class DonationAdmin(admin.ModelAdmin):
-     fields=('username',('name','venue'),'donation_date','description','donors')
+     fields=(('name','venue'),'donation_date','description','donors')
      list_display=('name','donation_date','venue',)
      list_filter=('donation_date','venue')
      ordering= ('donation_date',)   

@@ -1,6 +1,6 @@
 from django import forms
 from django.forms import ModelForm
-from .models import Venue, Donation
+from .models import Venue, Donation, Request
 
 #create a venue form
 
@@ -44,6 +44,15 @@ class VenueForm(ModelForm):
             'phone':forms.TextInput(attrs={'class':'form-control','placeholder':'Phone Number/Contact Details'}),
             'email_address':forms.EmailInput(attrs={'class':'form-control','placeholder':'Email Address'})
         }
+
+
+class RequestForm(forms.Form):
+    name = forms.CharField(required=True, widget=forms.TextInput(attrs={'class':'form-control','placeholder':'Name' }))
+    donation_start = forms.DateTimeField(required=True, widget=forms.DateTimeInput(attrs={'type': 'datetime-local', 'class':'form-control','placeholder':'Name' }))
+    donation_end = forms.DateTimeField(required=True, widget=forms.DateTimeInput(attrs={'type': 'datetime-local', 'class':'form-control','placeholder':'Name' }))
+    description = forms.CharField(required=True, widget=forms.Textarea(attrs={'class':'form-control','placeholder':'Name' }))
+
+   
 
 #pagination
 #from django.core.paginator import Paginator

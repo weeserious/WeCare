@@ -1,0 +1,33 @@
+{% extends 'donation/base.html' %}
+
+{% block content %}
+<p> Donor Requests</p>
+
+{% for request in requests %}
+
+<div class="card">
+    <div class="card-header">
+      My Donations
+    </div>
+    <div class="card-body">
+       <h5 class="card-title"><center>{{ request.receiver }}</center></h5> 
+       <p class="card-text">
+        <ul>
+            <li><strong>Date:</strong> {{request.name}}</li>
+            <li><strong>Venue:</strong> {{request.donation_start}}</li>
+            <li><strong>Venue:</strong> {{request.donation_end}}</li>
+            <li><strong>Donation description:</strong> {{request.description}}</li>
+           
+            
+        </ul>
+     
+      </p>
+      <a href="{% url 'add-donation' %}" class="btn btn-primary">Add donation</a>
+    </div><br/><br/><br/>
+
+</div>
+<br/>
+
+
+{% endfor %}
+{% endblock %}

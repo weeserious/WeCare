@@ -3,8 +3,8 @@ import calendar
 from calendar import HTMLCalendar
 from datetime import datetime
 from django.http import HttpResponseRedirect
-from .models import Donation,Venue,Receiver
-from .forms import VenueForm, DonationForm
+from .models import Donation,Venue,Receiver,Request
+from .forms import VenueForm, DonationForm, RequestForm
 from django.http import HttpResponse
 from django.contrib.auth.models import User
 
@@ -21,6 +21,54 @@ def receiver_donations(request):
         return render(request,"donation/receiver__donations.html",{'donations':donations}) 
     else:
         return render(request,"authenticate/login.html",{})    
+
+def request_donations(request):
+    submitted = False
+    if request.method== "POST":
+        form=RequestForm(request.POST)
+       
+        if form.is_valid():
+            #mymodel = form.save(commit=False)
+            rec = Receiver.objects.filter(user = request.user).first()
+            if rec:
+                print('Avaail')
+            else:
+                print('Not available')
+            new_req = Request(receiver = rec, name = form.cleaned_data.get('name'),donation_start=form.cleaned_data.get('donation_start'),donation_end=form.cleaned_data.get('donation_end'),description=form.cleaned_data.get('description') )
+            #mymodel.receiver = request.user
+            new_req.save()
+            return  HttpResponseRedirect('/request_donations?submitted=True')
+        else:
+            print(form.errors)
+    else:
+        form=RequestForm
+        if 'submitted' in request.GET:
+            submitted= True
+    form=RequestForm
+    return render(request,'donation/request_donations.html',
+    {'form':form,'submitted':submitted })
+
+def rec_request(request):
+    if request.user.is_authenticated:
+        #me=request.user.first_name
+        first_name= request.user
+        attempting_user = Receiver.objects.filter(user= first_name).first()
+        #donations=Donation.objects.filter(venue=attempting_user).all()
+        requests=Request.objects.filter(receiver= attempting_user)
+        return render(request,"donation/rec_requests.html",{'requests':requests}) 
+    else:
+        return render(request,"authenticate/login.html",{})                          
+
+def donor_request(request):
+    if request.user.is_authenticated:
+        #me=request.user.first_name
+        #first_name= request.user
+       # attempting_user = Receiver.objects.filter(user= first_name).first()
+        #donations=Donation.objects.filter(venue=attempting_user).all()
+        requests=Request.objects.all()
+        return render(request,"donation/donor_requests.html",{'requests':requests}) 
+    else:
+        return render(request,"authenticate/login.html",{})                          
 
 def my_donations(request):
     if request.user.is_authenticated:

@@ -20,5 +20,8 @@ urlpatterns = [
    # path('venue_text', views.venue_text,name='venue-text'),
     path('my_donations',views.my_donations, name='my-donations'),
     path('receiver_donations',views.receiver_donations, name='rec-donations'),
+    path('request_donations',views.request_donations, name='req-donations'),
+    path('rec_requests',views.rec_request, name='rec-requests'),
+    path('donor_requests',views.donor_request, name='donor-requests'),
 ]
 
