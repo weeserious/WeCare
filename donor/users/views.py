@@ -21,7 +21,7 @@ def login_donor(request):
             login(request, user)
             return redirect('home')
         else:
-            #messages.success(request,("youbdid wrong"))
+            messages.success(request,("There is an error with your details"))
             return redirect('login')    
     else:    
         return render(request,'authenticate/login_donor.html',{})
@@ -39,14 +39,14 @@ def login_receiver(request):
             login(request, user)
             return redirect('home2')
         else:
-            #messages.success(request,("youbdid wrong"))
+            messages.success(request,("There is an error with your details "))
             return redirect('login')    
     else:    
         return render(request,'authenticate/login_receiver.html',{})
 
 def logout_user(request):
     logout(request)
-    #messages.success(request,("you  were logged out"))
+    messages.success(request,("you  were logged out"))
     return redirect('home')
 
 def register_donor(request):

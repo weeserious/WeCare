@@ -10,12 +10,14 @@
 {% endif %}    
 <h1>Sign up</h1>
 
-<form action="{% url 'register'%}" method=POST>
+{% load crispy_forms_tags %}
+<form action="{% url 'register'%}" method=POST class="uniForm">
   
     {% csrf_token %}
-    <div class=" card col-md-7 col-md-offset-7">
-    {{ form.as_p }}
-
+    <div class=" card col-md-6">
+    {{ form|crispy }}
+    </div>
+    <div>
     <input type="submit" value="Submit" class="btn btn-secondary">
     <h4>Already have an account?  <a href="{% url 'login'%}">Click here</a></h4>
     </div>

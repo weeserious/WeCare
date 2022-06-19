@@ -2,6 +2,7 @@ from django.shortcuts import render,redirect
 import calendar
 from calendar import HTMLCalendar
 from datetime import datetime
+from django.contrib import messages
 from django.http import HttpResponseRedirect
 from .models import Donation,Venue,Receiver,Request
 from .forms import VenueForm, DonationForm, RequestForm
