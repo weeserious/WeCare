@@ -14,7 +14,7 @@ def login_donor(request):
         attempting_user = User.objects.filter(username=username).first()
         donor = DonationUser.objects.filter(user = attempting_user).first()
         if not donor:
-            return redirect('register')
+            return redirect('login')
         password= request.POST['password']
         user= authenticate(request, username=username,password=password)
         if user is not None:

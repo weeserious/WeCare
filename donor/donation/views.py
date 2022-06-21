@@ -12,6 +12,11 @@ from django.contrib.auth.models import User
 
 def home2(request):
     return render(request,"donation/home2.html",{})
+
+#def maps(request):
+   # url= www.google.com/maps/search/?api=1&query=centurylink+field
+    #return redirect(request,{"url":url})
+
  
 def receiver_donations(request):
     if request.user.is_authenticated:
