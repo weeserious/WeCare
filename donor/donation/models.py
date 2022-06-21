@@ -7,6 +7,7 @@ class Venue(models.Model):
     address= models.CharField(max_length=120)
     phone= models.CharField('Phone Number',max_length=120,blank=True)
     email_address= models.EmailField('Email Address')
+    link=models.URLField(max_length=120,blank=True)
 
     def __str__(self):
         return self.name

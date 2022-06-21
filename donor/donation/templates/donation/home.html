@@ -2,4 +2,21 @@
 
 {% block content %}
 {% load static %}
+
+<body id="bg" style="background-image: url('{% static "images/33.jpg"%}')";>
+</body>
+<section>
+<center><h1>Welcome</h1></center>
+</section>
+<section>
+
+</section>
+<style>
+    #bg{
+        background-size: 1800px 900px;
+        background-repeat: no-repeat;
+        background-position: top;
+        background-attachment: fixed;
+    }
+</style>
 {% endblock %}
