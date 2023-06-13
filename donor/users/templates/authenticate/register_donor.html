@@ -4,26 +4,40 @@
 
 <br/>
 <br/>
-<center>
+
 {% if form.errors %}
-<p>There is an error with your appliation</p>
+<p>There is an error with your application</p>
 {% endif %}    
 <h1>Sign up</h1>
 
-{% load crispy_forms_tags %}
-<form action="{% url 'register'%}" method=POST class="uniForm">
-  
+<form action="{% url 'register' %}" method="POST">
     {% csrf_token %}
-    <div class="container">
-        <div class="card">
-            {{ form|crispy }}
-        </div>
+    <div>
+        <label for="{{ form.username.id_for_label }}">Username:</label>
+        {{ form.username }}
     </div>
     <div>
-    <input type="submit" value="Submit" class="btn btn-secondary">
-    <h4>Already have an account?  <a href="{% url 'login'%}">Click here</a></h4>
+        <label for="{{ form.first_name.id_for_label }}">First Name:</label>
+        {{ form.first_name }}
     </div>
+    <div>
+        <label for="{{ form.email.id_for_label }}">Email:</label>
+        {{ form.email }}
+    </div>
+    <div>
+        <label for="{{ form.password1.id_for_label }}">Password:</label>
+        {{ form.password1 }}
+    </div>
+    <div>
+        <label for="{{ form.password2.id_for_label }}">Confirm Password:</label>
+        {{ form.password2 }}
+    </div>
+  
+    <div>
+        <input type="submit" value="Submit" class="btn btn-secondary">
+    </div>
+</form>   
 
-</form>    
-</center>
+<h4>Already have an account? <a href="{% url 'login' %}">Click here</a></h4>
+
 {% endblock %}
