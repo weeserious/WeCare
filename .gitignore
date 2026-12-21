@@ -1,0 +1,9 @@
+venv/
+virt/
+.venv/
+__pycache__/
+*.pyc
+*.sqlite3
+media/
+.env
+celerybeat-schedule*
